@@ -1,76 +1,76 @@
-﻿# Dernek Yönetim ve Üye Platformu
+# Association Management & Member Platform
 
-> Bir derneğin dijital görünürlüğünü, üye işlemlerini ve günlük operasyonlarını tek platformda bir araya getiren web uygulaması.
+> A web application that brings an association’s public presence, member services, and day-to-day operations together in one platform.
 
 <p align="center">
-  <img src="readme-image/web-homepage.png" alt="Dernek web sitesi ana sayfası" width="100%">
+  <img src="readme-image/web-homepage.png" alt="Association website homepage" width="100%">
 </p>
 
-## Proje hakkında
+## About the project
 
-Bu proje; ziyaretçilere yönelik kurumsal web sitesi, üyelerin kendi işlemlerini takip edebildiği kullanıcı paneli ve dernek ekibinin operasyonları yönettiği yönetim panelinden oluşur. İçerik yönetiminden aidat ve bağış tahsilatına, muhasebe kayıtlarından toplu iletişime kadar farklı süreçleri aynı uygulamada buluşturur.
+The platform consists of a public-facing website, a member portal where users can manage their own activities, and an administration panel for association staff. It brings together content management, dues and donation collection, accounting records, and member communications.
 
-## Öne çıkan modüller
+## Key features
 
-| Alan | Kapsam |
+| Area | Scope |
 | --- | --- |
-| **Üye yönetimi** | Üye kayıtları ve profilleri, durum takibi, onay süreçleri, üye paneli ve işlem geçmişi |
-| **Aidat ve bağış** | Aidat takibi, çevrimiçi tahsilat, bağış işlemleri ve üyeye ait ödeme geçmişi |
-| **Ödeme entegrasyonu** | iyzico ödeme servisinin PHP SDK’sı ile kartlı ödeme akışı; başarılı tahsilatların ilgili işlem ve muhasebe kayıtlarına aktarılması |
-| **Muhasebe** | Gelir ve gider kayıtları, işlem açıklamaları ve panelde grafiklerle finansal görünüm |
-| **Toplu iletişim** | Üye listelerine e-posta ve SMS gönderimi, ayrı mesaj içerikleriyle SMS işlemleri ve iletişim listelerinin yönetimi |
-| **Rol ve yetki yönetimi** | Yönetici hesapları, roller ve modül bazında izinler; yönetim rotalarında yetki kontrolü |
-| **Envanter** | Dernek envanter kayıtlarının oluşturulması ve yönetilmesi |
-| **İçerik yönetimi** | Haberler, kategoriler, kurumsal sayfalar, fotoğraf/video galerileri, medya içerikleri ve yönetim ayarları |
-| **Operasyon kayıtları** | Üye ve yönetim panellerinde aidat, bağış ve diğer işlemlerin izlenmesi |
+| **Member management** | Member records and profiles, status tracking, approval workflows, member portal, and activity history |
+| **Dues and donations** | Dues tracking, online collection, donation processing, and member payment history |
+| **Payment integration** | Card payment flow using the iyzico PHP SDK; successful payments are recorded in the relevant activity and accounting records |
+| **Accounting** | Income and expense records, transaction descriptions, and financial charts in the admin panel |
+| **Bulk communications** | Bulk email and SMS to member lists, SMS with individual message content, and communication list management |
+| **Roles and permissions** | Admin accounts, roles, and module-level permissions enforced on administration routes |
+| **Inventory** | Creation and management of association inventory records |
+| **Content management** | News, categories, static pages, photo and video galleries, media coverage, and site settings |
+| **Activity records** | Dues, donations, and other activities tracked in member and admin panels |
 
-## Ekran görüntüleri
+## Screenshots
 
-### Yönetim paneli
-
-<p align="center">
-  <img src="readme-image/admin-dashboard.png" alt="Yönetici paneli ve genel bakış" width="100%">
-</p>
-
-### Üye paneli
+### Administration panel
 
 <p align="center">
-  <img src="readme-image/user-dashboard.png" alt="Üye paneli" width="100%">
+  <img src="readme-image/admin-dashboard.png" alt="Admin dashboard overview" width="100%">
 </p>
 
-### Aidat ve bağış ödeme deneyimi
+### Member portal
 
 <p align="center">
-  <img src="readme-image/user-donation-and-dues-checkout.png" alt="Üye tarafında aidat ve bağış işlemleri" width="100%">
+  <img src="readme-image/user-dashboard.png" alt="Member dashboard" width="100%">
 </p>
 
-### Toplu SMS yönetimi
+### Dues and donation payments
 
 <p align="center">
-  <img src="readme-image/bulk-sms-send-page-admin.png" alt="Yönetim panelinde toplu SMS gönderimi" width="100%">
+  <img src="readme-image/user-donation-and-dues-checkout.png" alt="Member dues and donation payment flow" width="100%">
 </p>
 
-## Teknik yapı
+### Bulk SMS management
 
-- **Sunucu tarafı:** PHP 8.1+, Laravel 10
-- **Arayüz:** Blade, Bootstrap 5, Sass, JavaScript, Vite
-- **Veri erişimi:** Laravel Eloquent ve veritabanı migration’ları
-- **Kimlik doğrulama ve yetkilendirme:** Laravel Auth, Sanctum ve Spatie Laravel Permission
-- **Ödeme:** iyzico PHP SDK
-- **Diğer entegrasyonlar:** E-posta gönderimi ve yapılandırılabilir SMS servis API’si
-- **Ek araçlar:** Laravel Queue altyapısı, DomPDF ve sitemap üretimi
+<p align="center">
+  <img src="readme-image/bulk-sms-send-page-admin.png" alt="Bulk SMS page in the administration panel" width="100%">
+</p>
 
-Uygulama içi iş akışları Laravel web rotaları ve JSON yanıtlarıyla yürütülür. `routes/api.php` dosyasında Sanctum ile korunan kullanıcı uç noktası bulunur; ödeme, üye ve yönetim işlemlerinin ana akışları web rotaları üzerinden sunulur.
+## Technology
 
-## Projede ele aldığım konular
+- **Backend:** PHP 8.1+, Laravel 10
+- **Frontend:** Blade, Bootstrap 5, Sass, JavaScript, Vite
+- **Data access:** Laravel Eloquent and database migrations
+- **Authentication and authorization:** Laravel Auth, Sanctum, and Spatie Laravel Permission
+- **Payments:** iyzico PHP SDK
+- **Other integrations:** Email delivery and a configurable SMS service API
+- **Additional tools:** Laravel Queue, DomPDF, and sitemap generation
 
-- Farklı kullanıcı tipleri için üye ve yönetici deneyimlerinin ayrıştırılması
-- Rol ve izinlerin uygulama modüllerine göre yapılandırılması
-- Ödeme sonucunun aidat/bağış, işlem geçmişi ve muhasebe kayıtlarıyla ilişkilendirilmesi
-- Üye iletişimi için e-posta ve SMS süreçlerinin yönetim paneline taşınması
-- İçerik, finans ve operasyon ekranlarının tek yönetim arayüzünde birleştirilmesi
+Application workflows use Laravel web routes and JSON responses. `routes/api.php` includes a Sanctum-protected user endpoint; the main payment, member, and administration workflows are served through web routes.
 
-## Yerel kurulum
+## Project highlights
+
+- Separate member and administrator experiences for distinct user types
+- Role and permission controls organized around application modules
+- Payment results connected to dues or donations, activity history, and accounting records
+- Member email and SMS workflows managed through the administration panel
+- Content, finance, and operational tools brought together in one admin interface
+
+## Local setup
 
 ```bash
 composer install
@@ -82,12 +82,12 @@ npm run build
 php artisan serve
 ```
 
-Veritabanı, e-posta, iyzico ve SMS servis ayarları `.env` üzerinden yapılır. Gerçek ödeme veya mesaj gönderimi için ilgili sağlayıcı hesabı ve geçerli servis bilgileri gerekir.
+Configure the database, email, iyzico, and SMS services through `.env`. Live payments and message delivery require valid credentials from the respective providers.
 
-## Güvenlik notu
+## Security note
 
-Bu depo sunum amaçlıdır. `.env`, gerçek API anahtarları, veritabanı dökümleri ve kişisel veriler paylaşılmamalıdır. Ekran görüntülerini herkese açık olarak paylaşmadan önce kişisel veya kuruma özel bilgileri kontrol edin.
+This repository is intended for portfolio presentation. Do not publish `.env` files, real API keys, database dumps, or personal data. Review screenshots for personal or organization-specific information before sharing them publicly.
 
 ---
 
-**Portföy projesi** · Laravel tabanlı dernek yönetimi, üye deneyimi ve dijital operasyon platformu
+**Portfolio project** · Laravel-based association management, member services, and digital operations platform
